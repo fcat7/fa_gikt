@@ -1,0 +1,27 @@
+dataset_name = "assist09"
+file_path = "/dataset/assist09/assistments_2009_2010_non_skill_builder_data_new.csv"
+encoding = "ISO-8859-1"
+skill_ids_sep = ","
+
+# 列名映射：将原始 CSV 列名映射为框架标准列名
+# 格式：标准名 = "原始名"
+[column_map]
+user_id        = "user_id"           # 用户 ID (必需)
+question_id    = "problem_id"        # 题目 ID (必需)
+label          = "correct"           # 答题正确性 (必需)
+skill_ids      = "skill_id"          # 技能 ID (可选)
+timestamp      = "order_id"          # 时间戳 (可选)
+response_time  = "ms_first_response" # 答题时长 (可选)-用第一次响应时间近似替代
+hint_count     = "hint_count"        # 提示次数 (可选)
+
+# 数据过滤规则：key 为标准列名，value 为保留的值
+# 注：由于 adapter.py 的过滤是在列名标准化之后进行的，所以 filters 的 key 应该用标准列名（如 USER_ID、LABEL 等），否则会因找不到列而无法过滤。
+[filters]
+original = 1              # 仅保留 original=1 的记录
+
+[domain_config]
+use_manual_config = true
+manual_config_path = ""
+target_domains = 16
+
+

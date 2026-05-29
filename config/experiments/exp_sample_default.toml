@@ -1,0 +1,46 @@
+# 实验配置 (Experiment Config) - V5 Optimization (Phase 2: Full TF Alignment via Flag)
+[common]
+num_workers = 0  # Windows 使用 spawn 机制创建子进程（需重启 Python 解释器）； 每次创建 DataLoader 都会启动新进程，耗时 0.5~2 秒
+
+[model]
+emb_dim = 64         
+size_q_neighbors = 4
+size_s_neighbors = 10
+agg_hops = 2
+dropout_linear = 0.2
+dropout_gnn = 0.3
+drop_edge_rate = 0.2 # 启用 DropEdge，增加 10% 随机丢边 [0.1, 0.15, 0.2], 问题节点仅 4 个邻居，drop 30% 以上会导致每次平均仅保留 < 3 个邻居；技能节点 10 个邻居，可以承受更高的 drop rate，但需要平衡
+feature_noise_scale = 0.005   # 噪声强度 (与 DropEdge 互补) σ ~ N(0, σ²)，0.0 表示关闭。推荐 [0.005, 0.01, 0.02]
+rank_k = 10 # [10, 20]
+state_model = 'cognitive' # 'cognitive' (CognitiveRNNCell) or 'lstm'
+hard_recap = true
+# @add_fzq: Enable PID-GIKT (Momentum & Acceleration Control)
+use_pid = true
+pid_mode = 'domain' # ('global' 或 'domain')
+pid_ema_alpha = 0.1 # 建议搜索范围 [0.1, 0.5, 0.9]。0.9 代表非常关注当前的即时表现（短视），0.1 代表关注历史积累（远视）。
+pid_lambda = 1.0    # 建议搜索范围  [0.5, 1.0, 2.0]。值越大，模型对成绩波动的反应越剧烈。
+pid_init_i = 0.5    # PID 积分项初始权重
+pid_init_d = 0.1    # PID 微分项初始权重
+use_4pl_irt = true  # 启用 4PL IRT 差异化参数 (Difficulty / Discrimination / Guessing / Slipping)
+guessing_prob_init = 0.05 # 猜对率初始化 (5%)
+slipping_prob_init = 0.02 # 失误率初始化 (2%)
+
+[train]
+dataset_name = 'assist09-sample_10%' # 数据集名称 [assist09, ednet_kt1]
+enable_lr_scheduler = false # 默认不启用余弦退火，若启用，lr，lr_gamma 则无效
+lr = 1e-3
+lr_gamma = 0.9
+epochs = 1
+batch_size = 64
+weight_decay = 5e-5 # 权重衰减,默认0.0表示关闭。推荐尝试 1e-5 或 1e-4
+label_smoothing = 0.05 # BCF 损失的标签平滑 (如 0.05-0.1)，可以缓解过拟合和提升泛化能力
+patience = 5 # 早停, 默认0表示关闭，推荐尝试 5 或 10
+reg_4pl = 1e-6 # 4PL/IRT 正则化系数 (针对区分度/猜测率/失误率)，防止参数爆炸
+enable_data_augmentation = false # 是否启用数据增强 (总开关)
+aug_mask_prob = 0.1 # 随机Mask概率 (维持 BERT 经典配置)
+k_fold = 5 # 0 表示关闭 k 折交叉验证，推荐尝试 5 
+prefetch_factor = 2
+verbose = true # 是否打印训练日志
+save_model = false # 是否保存模型
+amp_enabled = false # 是否启用 AMP (自动混合精度)，加快训练速度
+gradient_clip_norm = 1.0 # 梯度裁剪阈值，防止梯度爆炸。0.0 表示禁用

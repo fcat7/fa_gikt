@@ -1,0 +1,18 @@
+# 忽略数据、模型和输出目录
+data
+dataset
+output
+
+# 忽略Python缓存和虚拟环境
+__pycache__/
+*.pyc
+.venv/
+venv/
+# 忽略IDE配置文件
+.vscode/
+
+# 其他
+.DS_Store
+*.pdf
+*.pt
+*.db

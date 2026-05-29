@@ -1,0 +1,19 @@
+dataset_name = "assist17"
+file_path = "/dataset/assist17/assist17_handled.csv"
+encoding = "ISO-8859-1"
+
+[column_map]
+user_id = "studentId"
+question_id = "problemId"
+label = "correct"
+skill_ids = "skill_id"
+timestamp     = "startTime"          # 时间戳 (可选)
+response_time = "timeTaken"
+
+[filters]
+original = 1              # 仅保留 original=1 的记录
+
+[domain_config]
+use_manual_config = true
+manual_config_path = ""
+target_domains = 16

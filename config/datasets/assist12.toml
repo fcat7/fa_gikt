@@ -1,0 +1,24 @@
+dataset_name = "assist12"
+file_path = "/dataset/assist12/2012-2013-data-with-predictions-4-final.csv"
+encoding = "ISO-8859-1"
+
+[column_map]
+user_id = "user_id"
+question_id = "problem_id"
+label = "correct"
+skill_ids = "skill_id"
+timestamp     = "start_time"          # 时间戳 (可选)
+response_time = "ms_first_response"
+# response_time 利用以下公式计算得出
+#   =IFERROR(ROUND(MOD(H2-G2,1)*86400000,0),"")
+# 其中：H2 为 end_time，G2 为 start_time
+# 也可用第一次响应时间近似替代
+# response_time = "ms_first_response"  # 答题时长 (可选)-用第一次响应时间近似替代
+
+[filters]
+original = 1              # 仅保留 original=1 的记录
+
+[domain_config]
+use_manual_config = true
+manual_config_path = ""
+target_domains = 16

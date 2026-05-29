@@ -1,0 +1,22 @@
+{
+    "default": {
+        "emb_size": 256,
+        "dropout": 0.5,
+        "learning_rate": 0.001
+    },
+    "ednet_kt1": {
+        "emb_size": 256,
+        "dropout": 0.5,
+        "learning_rate": 0.001
+    },
+    "nips2020_task34": {
+        "emb_size": 256,
+        "dropout": 0.5,
+        "learning_rate": 0.001
+    },
+    "assist09": {
+        "emb_size": 256,
+        "dropout": 0.5,
+        "learning_rate": 0.001
+    }
+}

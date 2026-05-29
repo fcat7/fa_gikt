@@ -1,0 +1,34 @@
+{
+    "default": {
+        "d_ff": 256,
+        "dropout": 0.1,
+        "d_model": 64,
+        "num_attn_heads": 8,
+        "n_blocks": 2,
+        "learning_rate": 0.001
+    },
+    "ednet_kt1": {
+        "d_ff": 256,
+        "dropout": 0.1,
+        "d_model": 64,
+        "num_attn_heads": 8,
+        "n_blocks": 2,
+        "learning_rate": 0.001
+    },
+    "nips2020_task34": {
+        "d_ff": 64,
+        "dropout": 0.1,
+        "d_model": 64,
+        "num_attn_heads": 4,
+        "n_blocks": 4,
+        "learning_rate": 0.001
+    },
+    "assist09": {
+        "d_ff": 256,
+        "dropout": 0.1,
+        "d_model": 64,
+        "num_attn_heads": 4,
+        "n_blocks": 4,
+        "learning_rate": 0.0001
+    }
+}

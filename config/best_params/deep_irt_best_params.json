@@ -1,0 +1,26 @@
+{
+    "default": {
+        "dim_s": 256,
+        "dropout": 0.1,
+        "size_m": 32,
+        "learning_rate": 0.001
+    },
+    "ednet_kt1": {
+        "dim_s": 256,
+        "dropout": 0.1,
+        "size_m": 64,
+        "learning_rate": 0.001
+    },
+    "nips2020_task34": {
+        "dim_s": 256,
+        "dropout": 0.3,
+        "size_m": 32,
+        "learning_rate": 0.001
+    },
+    "assist09": {
+        "dim_s": 256,
+        "dropout": 0.1,
+        "size_m": 32,
+        "learning_rate": 0.001
+    }
+}

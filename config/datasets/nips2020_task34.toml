@@ -1,0 +1,21 @@
+dataset_name = "nips2020_task34"
+file_path = "/dataset/NIPS2020/public_data/processed_nips2020_task34.csv"
+encoding = "utf-8"
+skill_ids_sep = ","
+
+# 列名映射：将 EdNet 预处理后的列名映射为框架标准列名
+[column_map]
+user_id        = "user_id"           # 用户 id (必需)
+question_id    = "problem_id"       # 题目 id (必需)
+label          = "correct"           # 答题正确性 (必需)
+skill_ids      = "skill_id"          # 技能 id (可选)
+timestamp      = "timestamp"         # 时间戳 (可选)
+response_time  = "response_time"      # 答题时长 (可选)
+
+# 数据过滤规则：EdNet 已经过 ednet_sample.py 预处理，无需额外过滤
+[filters]
+
+[domain_config]
+use_manual_config = false
+manual_config_path = ""
+target_domains = 16

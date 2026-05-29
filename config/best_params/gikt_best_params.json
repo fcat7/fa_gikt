@@ -1,0 +1,38 @@
+{
+    "default": {
+        "learning_rate": 0.001,
+        "dropout_gnn": 0.3,
+        "dropout_linear": 0.2,
+        "emb_dim": 100
+    },
+    "ednet_kt1": {
+        "learning_rate": 0.001,
+        "dropout_gnn": 0.1,
+        "dropout_linear": 0.1,
+        "emb_dim": 100
+    },
+    "nips2020_task34": {
+        "learning_rate": 0.001,
+        "dropout_gnn": 0.2,
+        "dropout_linear": 0.2,
+        "emb_dim": 100
+    },
+    "assist09": {
+        "learning_rate": 0.001,
+        "dropout_gnn": 0.3,
+        "dropout_linear": 0.1,
+        "emb_dim": 100
+    },
+    "assist12": {
+        "learning_rate": 0.001,
+        "dropout_gnn": 0.2,
+        "dropout_linear": 0.2,
+        "emb_dim": 100
+    },
+    "assist17": {
+        "learning_rate": 0.001,
+        "dropout_gnn": 0.2,
+        "dropout_linear": 0.2,
+        "emb_dim": 100
+    }
+}
